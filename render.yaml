@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: studygenie-ai
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: HF_TOKEN
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
